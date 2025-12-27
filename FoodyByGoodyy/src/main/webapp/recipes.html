@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recipe Shop - FoodyByGoodyy</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+      padding-bottom: 60px;
+    }
+    h1.navbar-brand {
+      font-family: "Rowdies", sans-serif;
+      font-weight: 800;
+      color: #f8f9fa;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+    .location-banner {
+      background-color: #fff3cd;
+      border-radius: 8px;
+      padding: 15px 20px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #ff6600;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      user-select: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .location-banner:hover {
+      background-color: #ffe8a1;
+    }
+    .card {
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border: none;
+    }
+    .card-img-top {
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px 8px 0 0;
+    }
+    .card-body {
+      padding: 15px;
+    }
+    .card-title {
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .card-text {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+    .price {
+      font-weight: bold;
+      color: #28a745;
+      margin-bottom: 10px;
+    }
+    .btn-view {
+      background-color: #ff6f00;
+      border: none;
+      color: white;
+      font-weight: 700;
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+    }
+    .btn-view:hover {
+      background-color: #e65c00;
+    }
+  </style>
+</head>
+<body>
+  <!-- Recipe Modal -->
+  <div class="modal fade" id="recipeModal" tabindex="-1" aria-labelledby="recipeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModalLabel">Recipe Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img id="recipe-image" src="" alt="" class="img-fluid mb-3" style="max-height: 300px; object-fit: cover;">
+          <h4 id="recipe-name"></h4>
+          <p id="recipe-description"></p>
+          <h5>Ingredients:</h5>
+          <ul id="recipe-ingredients"></ul>
+          <h5>Instructions:</h5>
+          <ol id="recipe-instructions"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mt-4">
+    <h1 class="navbar-brand">FoodyByGoodyy <b>&#46;</b></h1>
+    <div class="location-banner" id="location-banner" onclick="changeLocation()" title="Click to change location">
+      <h2>Dining out restaurants in <span id="user-location"></span></h2>
+    </div>
+
+    <div class="row" id="recipe-grid"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    if (!localStorage.getItem('userLocation')) {
+      window.location.href = 'location.html';
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const location = localStorage.getItem('userLocation');
+      document.getElementById('user-location').textContent = location || 'your area';
+
+      renderRecipes();
+    });
+
+    function changeLocation() {
+      window.location.href = 'location.html';
+    }
+
+    const recipes = [
+      {
+        id: 101,
+        name: "Spaghetti Bolognese",
+        description: "Classic Italian pasta with meat sauce.",
+        price: 350,
+        image: "img/alfredopasta5-500x500.webp",
+        ingredients: ["400g spaghetti", "500g ground beef", "1 onion, chopped", "2 cloves garlic, minced", "400g canned tomatoes", "2 tbsp tomato paste", "1 tsp dried basil", "Salt and pepper", "Olive oil"],
+        instructions: [
+          "Cook spaghetti according to package instructions.",
+          "In a pan, heat olive oil and sauté onion and garlic until soft.",
+          "Add ground beef and cook until browned.",
+          "Stir in tomatoes, tomato paste, basil, salt, and pepper. Simmer for 20 minutes.",
+          "Serve sauce over spaghetti."
+        ]
+      },
+      {
+        id: 102,
+        name: "Chicken Caesar Salad",
+        description: "Fresh salad with grilled chicken and Caesar dressing.",
+        price: 250,
+        image: "img/The-best-fried-chicken-recipe-featured-image.jpg",
+        ingredients: ["2 chicken breasts", "Romaine lettuce", "Croutons", "Parmesan cheese", "Caesar dressing", "Lemon juice", "Salt and pepper"],
+        instructions: [
+          "Grill chicken breasts until cooked through, then slice.",
+          "Toss romaine lettuce with croutons and Parmesan.",
+          "Add sliced chicken and drizzle with Caesar dressing.",
+          "Squeeze lemon juice and season with salt and pepper.",
+          "Serve immediately."
+        ]
+      },
+      {
+        id: 103,
+        name: "French Toast",
+        description: "Sweet cinnamon flavored breakfast favorite.",
+        price: 150,
+        image: "img/Lasagna-Recipe-F5.jpg",
+        ingredients: ["4 slices bread", "2 eggs", "1/2 cup milk", "1 tsp cinnamon", "Butter", "Maple syrup", "Powdered sugar"],
+        instructions: [
+          "Whisk eggs, milk, and cinnamon in a bowl.",
+          "Dip bread slices in the mixture.",
+          "Heat butter in a pan and cook bread until golden on both sides.",
+          "Serve with maple syrup and powdered sugar."
+        ]
+      },
+      {
+        id: 104,
+        name: "Beef Steak",
+        description: "Grilled medium-rare beef steak with herbs.",
+        price: 500,
+        image: "img/Beef-Tacos.webp",
+        ingredients: ["2 beef steaks", "Salt", "Pepper", "Garlic powder", "Olive oil", "Fresh herbs (rosemary, thyme)"],
+        instructions: [
+          "Season steaks with salt, pepper, and garlic powder.",
+          "Heat olive oil in a grill pan.",
+          "Cook steaks for 4-5 minutes per side for medium-rare.",
+          "Garnish with fresh herbs and serve."
+        ]
+      },
+      {
+        id: 105,
+        name: "Veggie Stir Fry",
+        description: "Sauteed mixed vegetables with almond milk.",
+        price: 220,
+        image: "img/Fruit-salad_FI.jpg",
+        ingredients: ["Mixed vegetables (broccoli, bell peppers, carrots)", "2 tbsp soy sauce", "1 tbsp sesame oil", "Garlic, minced", "Ginger, grated", "Almond milk (optional for sauce)"],
+        instructions: [
+          "Heat sesame oil in a wok or pan.",
+          "Add garlic and ginger, sauté for 1 minute.",
+          "Add vegetables and stir-fry for 5-7 minutes.",
+          "Stir in soy sauce and almond milk if using.",
+          "Serve hot."
+        ]
+      }
+    ];
+
+    function renderRecipes() {
+      const recipeGrid = document.getElementById('recipe-grid');
+      recipeGrid.innerHTML = '';
+      recipes.forEach(recipe => {
+        const col = document.createElement('div');
+        col.className = 'col-lg-3 col-md-4 col-sm-6';
+        col.innerHTML = `
+          <div class="card">
+            <img src="${recipe.image}" class="card-img-top" alt="${recipe.name}" />
+            <div class="card-body">
+              <h5 class="card-title">${recipe.name}</h5>
+              <p class="card-text">${recipe.description}</p>
+              <p class="price">₹${recipe.price}</p>
+              <button class="btn-view" onclick="viewRecipe(${recipe.id})">View Recipe</button>
+            </div>
+          </div>
+        `;
+        recipeGrid.appendChild(col);
+      });
+    }
+
+    function viewRecipe(id) {
+      const recipe = recipes.find(r => r.id === id);
+      if (!recipe) return;
+
+      document.getElementById('recipe-image').src = recipe.image;
+      document.getElementById('recipe-name').textContent = recipe.name;
+      document.getElementById('recipe-description').textContent = recipe.description;
+
+      const ingredientsList = document.getElementById('recipe-ingredients');
+      ingredientsList.innerHTML = '';
+      recipe.ingredients.forEach(ingredient => {
+        const li = document.createElement('li');
+        li.textContent = ingredient;
+        ingredientsList.appendChild(li);
+      });
+
+      const instructionsList = document.getElementById('recipe-instructions');
+      instructionsList.innerHTML = '';
+      recipe.instructions.forEach(instruction => {
+        const li = document.createElement('li');
+        li.textContent = instruction;
+        instructionsList.appendChild(li);
+      });
+
+      const modal = new bootstrap.Modal(document.getElementById('recipeModal'));
+      modal.show();
+    }
+  </script>
+</body>
+</html>

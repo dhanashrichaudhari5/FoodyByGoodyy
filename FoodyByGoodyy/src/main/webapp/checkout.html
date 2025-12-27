@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Swiggy Style</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .checkout-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .savings-corner {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .address-form {
+            margin-bottom: 20px;
+        }
+        .payment-options {
+            display: none; /* Hidden until address is filled */
+        }
+        .upi-options, .cod-options {
+            margin-left: 20px;
+        }
+        .total-price {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .order-confirmation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 128, 0, 0.9); /* Green background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            color: white;
+            text-align: center;
+            display: none; /* Hidden by default */
+        }
+        .order-confirmation h2 {
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Order Confirmation Modal -->
+    <div id="order-confirmation" class="order-confirmation">
+        <div>
+            <h2>Order Confirmed!</h2>
+            <p>Your order has been placed successfully. It will be delivered soon.</p>
+            <button class="btn btn-light mt-3" onclick="goHome()">Back to Home</button>
+        </div>
+    </div>
+
+    <div class="container checkout-container">
+        <h2 class="text-center mb-4">Checkout</h2>
+        
+        <!-- Selected Items -->
+        <h4>Your Order</h4>
+        <div id="cart-summary"></div>
+        <hr>
+        <p class="total-price">Total: ₹<span id="total-price">0</span></p>
+        
+        <!-- Savings Corner -->
+        <div class="savings-corner">
+            <h5>Savings Corner</h5>
+            <div class="input-group">
+                <input type="text" id="coupon-code" class="form-control" placeholder="Enter coupon code">
+                <button class="btn btn-primary" onclick="applyCoupon()">Apply</button>
+            </div>
+            <p id="coupon-message" class="mt-2 text-success" style="display: none;">Coupon applied! 10% discount.</p>
+        </div>
+        
+        <!-- Instructions -->
+        <h5>Delivery Instructions</h5>
+        <textarea id="instructions" class="form-control mb-3" rows="3" placeholder="e.g., Ring the bell twice"></textarea>
+        
+        <!-- Address Form -->
+        <h5>Delivery Address</h5>
+        <form class="address-form">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="house-no" class="form-label">House/Flat No</label>
+                    <input type="text" id="house-no" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="apartment-name" class="form-label">Apartment Name</label>
+                    <input type="text" id="apartment-name" class="form-control" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="road-name" class="form-label">Road Name</label>
+                    <input type="text" id="road-name" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="landmark" class="form-label">Landmark</label>
+                    <input type="text" id="landmark" class="form-control" required>
+                </div>
+            </div>
+            <button type="button" class="btn btn-success" onclick="proceedToPay()">Proceed to Pay</button>
+        </form>
+        
+        <!-- Payment Options (Hidden Initially) -->
+        <div id="payment-options" class="payment-options">
+            <h5>Payment Method</h5>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment" id="upi" value="UPI" onchange="showUpiOptions()">
+                <label class="form-check-label" for="upi">UPI</label>
+                <div id="upi-options" class="upi-options" style="display: none;">
+                    <select id="upi-app" class="form-select mt-2">
+                        <option value="">Select UPI App</option>
+                        <option value="gpay">Google Pay</option>
+                        <option value="phonepe">PhonePe</option>
+                        <option value="bhim">BHIM</option>
+                        <option value="amazonpay">Amazon Pay</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment" id="cod" value="Cash on Delivery" onchange="showCodOptions()">
+                <label class="form-check-label" for="cod">Pay on Delivery</label>
+                <div id="cod-options" class="cod-options" style="display: none;">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="cod-type" id="cash" value="Cash">
+                        <label class="form-check-label" for="cash">Pay in Cash</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="cod-type" id="online" value="Online">
+                        <label class="form-check-label" for="online">Pay Online</label>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-primary mt-3" onclick="payNow()">Pay Now</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load cart from localStorage
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let totalPrice = 0;
+        let discount = 0;
+
+        // Render Cart Summary
+        function renderCartSummary() {
+            const summaryDiv = document.getElementById('cart-summary');
+            summaryDiv.innerHTML = '';
+            totalPrice = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                totalPrice += itemTotal;
+                summaryDiv.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong> (x${item.quantity})<br>
+                            ₹${item.price} each
+                        </div>
+                        <div>₹${itemTotal}</div>
+                    </div>
+                `;
+            });
+            updateTotal();
+        }
+
+        // Update Total Price
+        function updateTotal() {
+            const finalTotal = totalPrice - discount;
+            document.getElementById('total-price').textContent = finalTotal;
+        }
+
+        // Apply Coupon
+        function applyCoupon() {
+            const code = document.getElementById('coupon-code').value.toUpperCase();
+            if (code === 'SAVE10') {
+                discount = totalPrice * 0.1; // 10% discount
+                document.getElementById('coupon-message').style.display = 'block';
+                updateTotal();
+            } else {
+                alert('Invalid coupon code!');
+            }
+        }
+
+        // Proceed to Pay
+        function proceedToPay() {
+            const houseNo = document.getElementById('house-no').value;
+            const apartmentName = document.getElementById('apartment-name').value;
+            const roadName = document.getElementById('road-name').value;
+            const landmark = document.getElementById('landmark').value;
+            
+            if (houseNo && apartmentName && roadName && landmark) {
+                document.getElementById('payment-options').style.display = 'block';
+            } else {
+                alert('Please fill in all address fields.');
+            }
+        }
+
+        // Show UPI Options
+        function showUpiOptions() {
+            document.getElementById('upi-options').style.display = 'block';
+            document.getElementById('cod-options').style.display = 'none';
+        }
+
+        // Show COD Options
+        function showCodOptions() {
+            document.getElementById('cod-options').style.display = 'block';
+            document.getElementById('upi-options').style.display = 'none';
+        }
+
+        // Pay Now
+        function payNow() {
+            const paymentMethod = document.querySelector('input[name="payment"]:checked');
+            if (!paymentMethod) {
+                alert('Please select a payment method.');
+                return;
+            }
+            
+            if (paymentMethod.value === 'UPI') {
+                const upiApp = document.getElementById('upi-app').value;
+                if (!upiApp) {
+                    alert('Please select a UPI app.');
+                    return;
+                }
+                // Simulate opening UPI app/website
+                simulateUpiPayment(upiApp);
+            } else if (paymentMethod.value === 'Cash on Delivery') {
+                const codType = document.querySelector('input[name="cod-type"]:checked');
+                if (!codType) {
+                    alert('Please select Cash or Online for Pay on Delivery.');
+                    return;
+                }
+                if (codType.value === 'Cash') {
+                    // Show order confirmation
+                    document.getElementById('order-confirmation').style.display = 'flex';
+                    localStorage.removeItem('cart'); // Clear cart
+                } else if (codType.value === 'Online') {
+                    // Simulate online payment
+                    document.getElementById('order-confirmation').style.display = 'flex';
+                    localStorage.removeItem('cart');
+                }
+            }
+        }
+
+        // Simulate UPI Payment (Opens new tab with placeholder)
+        function simulateUpiPayment(app) {
+            const urls = {
+                gpay: 'https://pay.google.com/', // Placeholder for Google Pay
+                phonepe: 'https://www.phonepe.com/', // Placeholder for PhonePe
+                bhim: 'https://www.bhimupi.org.in/', // Placeholder for BHIM
+                amazonpay: 'https://www.amazon.in/pay' // Placeholder for Amazon Pay
+            };
+            window.open(urls[app], '_blank'); // Opens in new tab
+            alert(`Redirecting to ${app} for payment...`);
+            // In real app, handle payment success callback
+        }
+
+        // Simulate Online Payment
+        function simulateOnlinePayment() {
+            alert('Redirecting to payment gateway...');
+            window.open('https://www.razorpay.com/', '_blank'); // Placeholder gateway
+            // In real app, handle success
+        }
+
+        // Go Home
+        function goHome() {
+            window.location.href = 'food.html';
+        }
+
+        // Initialize
+        renderCartSummary();
+    </script>
+</body>
+</html>

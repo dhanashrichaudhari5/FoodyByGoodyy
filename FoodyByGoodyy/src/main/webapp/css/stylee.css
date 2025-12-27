@@ -1,0 +1,582 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+
+* {
+  margin: 0px;
+  padding: 0px;
+  font-family: "poppins", arial, sans-serif;
+  list-style-type: none;
+  /* border: 1px solid red; */
+  
+}
+body{
+  min-height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
+}
+.card img {
+  cursor: pointer;
+  position: relative;
+}
+
+.bv {
+  background-color: #ADE25D;
+  color: #F7F7F7;
+  border: #ADE25D;
+  border-radius: 6px;
+}
+
+.bv:hover {
+  background-color: #0B5382;
+  border: #0B5382;
+  color: white;
+}
+
+.card img:hover {
+  top: 10px;
+  transition: all .6s cubic-bezier(.2, .55, .1, .7);
+}
+.foods:hover{
+  background-color: blue;
+  transition: all .6s cubic-bezier(.2, .55, .1, .7);
+}
+
+.zoom-image {
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.zoom-image:hover {
+  transform: scale(1); /* Zooms image 10% */
+}
+
+.navbar-brand {
+  font-family: "Rowdies", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+  color: #F8F9FA;
+  font-size: 21px;
+}
+
+.img-thumbnail {
+  width: 660px;
+  height: 450px;
+  margin: 0px;
+}
+
+.card {
+  box-shadow: 2px 5px 5px 2px lightblue;
+}
+
+.card-body span {
+  opacity: 0.8;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.back {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(15, 9, 42, 0.5)), url(../img/360_F_284468940_1bg6BwgOfjCnE3W0wkMVMVqddJgtMynE.jpg);
+  background-repeat: repeat;
+  background-size: 100% 100%;
+  height: 450px;
+}
+
+.bgv {
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8));
+  position: absolute;
+}
+
+.carousel-bg {
+  width: 100%;
+  height: 500px; /* adjust height */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)); /* gradient layer comes first */
+}
+
+.cardp {
+  opacity: 0.8;
+  letter-spacing: 2px;
+  font-size: 18px;
+}
+
+.sip {
+  position: absolute;
+  color: white;
+  width: 100%;
+}
+
+.gip, hr {
+  font-weight: 1000;
+  font-size: 44px;
+  color: black;
+  font-family: "Jersey 25", sans-serif;
+  font-style: normal;
+}
+
+.container-fluid {
+  margin: 0px;
+}
+
+.card-body {
+  width: 250px;
+  margin: 6px;
+  text-align: center;
+}
+
+.high {
+  border: 2px solid #FFC107;
+  background-color: #FFC107;
+  color: white;
+  font-weight: bolder;
+  width: 100px;
+  margin-left: 70px;
+  border-radius: 30%;
+}
+
+.foods {
+  border: 2px solid #FFC107;
+  background-color: #FFC107;
+  color: white;
+  font-weight: bolder;
+  width: 200px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 30%;
+}
+
+.fonti p, h4 {
+  font-family: "Playfair", serif;
+  font-style: normal;
+}
+
+.mobi img {
+  width: 250px;
+  height: 250px;
+  align-items: center;
+  margin-left: 20px;
+}
+
+.pot h2 {
+  font-family: "Playfair", serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.navbar-brand b, .pot b, .pots b {
+  color: #FFD615;
+  font-size: xx-large;
+  font-weight: bolder;
+}
+
+.off {
+  background-color: #F8F9FA;
+  margin-top: 50px;
+  text-align: center;
+  align-items: center;
+}
+
+.mop {
+  height: auto;
+  background-color: #232323;
+  align-items: center;
+  margin-top: 0px;
+  width: 100%;
+}
+
+.mp h3 {
+  font-weight: bolder;
+  color: #fff;
+  margin-bottom: 30px;
+  font-size: 18px;
+  font-family: Arial, Helvetica, sans-serif;
+  margin-top: 50px;
+  padding-top: 35px;
+}
+
+.pots h2 {
+  font-family: "Playfair", serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.mp p {
+  color: #fff;
+  font-size: 18px;
+  opacity: 0.8;
+  height: 50px;
+}
+
+ul li {
+  margin-top: 1px;
+  opacity: 0.8;
+  margin-bottom: 1px;
+}
+
+.fot {
+  width: 180px;
+  color: #F8F9FA;
+  opacity: 0.8;
+  margin-top: 50px;
+  margin-bottom: 50px;
+  word-spacing: 10px;
+}
+
+.lop {
+  margin: 7px;
+}
+
+.brand {
+  color: #F8F9FA;
+  font-size: xx-large;
+}
+
+footer {
+  color: #F8F9FA;
+  opacity: 0.8;
+  margin-top: 150px;
+  width: 250px;
+  text-align: center;
+  padding-bottom: 50px;
+  align-items: center;
+  margin-left: 50px;
+}
+
+.lange {
+  font-family: "PT Serif", serif;
+  margin-top: 100px;
+}
+.review{
+width: 100%;
+}
+.fam img {
+  width: 90%;
+  height: auto;
+  /* margin: 10px; */
+}
+
+.ok {
+  font-family: "Tangerine", cursive;
+  color: #ADE25D;
+  font-weight: 600;
+  margin: 20px;
+  margin-left: 0px;
+}
+
+.star {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+  padding-bottom: 20px;
+  color: #efd001;
+}
+
+.orange {
+  color: #FF6014;
+  font-weight: bolder;
+}
+
+.service img {
+  width: 70px;
+  height: 80px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.service p {
+  width: 350px;
+  opacity: 0.8;
+  font-weight: 100;
+  margin-top: 25px;
+}
+
+.cent {
+  text-align: center;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.cent h4 {
+  font-weight: bolder;
+}
+
+.btns {
+  background-color: #0C0E15;
+}
+
+/* Mobile responsiveness (up to 767px) */
+@media only screen and (max-width: 767px) {
+  .back {
+    height: 400px;
+  }
+  
+  .sip {
+    width: 99%;
+    
+  }
+
+  .gip {
+    font-size: 32px;
+  }
+
+  .sip p {
+    font-size: 16px;
+  }
+
+  .mobi img {
+    width: 100px;
+    height: 100px;
+    margin-left: 0px;
+  }
+
+  .cent {
+    font-size: 16px;
+    padding-top: 10px;
+  }
+
+  .pot h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .fam img {
+    width: 100%;
+    height: auto;
+  }
+
+  .half {
+    width: 100%;
+  }
+
+  .wid {
+    width: 100%;
+  }
+
+  .mp {
+    width: 100%;
+    text-align: center;
+  }
+
+  .mp h3 {
+    margin-top: 20px;
+    padding-top: 0;
+  }
+
+  .mp p {
+    height: auto;
+    margin-bottom: 20px;
+  }
+
+  .fot {
+    width: 100%;
+    text-align: center;
+  }
+
+  footer {
+    width: 100%;
+    margin-left: 25px;
+  }
+
+  .higher {
+    text-align: center;
+  }
+
+  .foods {
+    width: 150px;
+  }
+}
+
+/* Tablet responsiveness (768px to 991px) */
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+  .back {
+    height: 500px;
+  }
+  .navbar-brand {
+    
+    font-size: 2rem;
+  }
+  .sip {
+    width: 50%;
+  }
+
+  .gip {
+    font-size: 40px;
+  }
+  .lange{
+    width: 100%;
+  }
+  .review{
+    width: 50%;
+    }
+
+  .mobi img {
+    width: 150px;
+    height: 120px;
+    margin-left: 15px;
+  }
+
+  .cent {
+    margin-right: 25px;
+    font-size: 14px;
+    padding-top: 20px;
+  }
+
+  .fam img {
+    width: 300px;
+    height: 400px;
+  }
+
+  .half {
+    width: 100%;
+  }
+
+  .wid {
+    width: 200px;
+  }
+
+  .pot h2 {
+    text-align: start;
+    margin-bottom: 30px;
+  }
+
+  .mp {
+    width: 200px;
+  }
+
+  .mp h3 {
+    margin-top: 30px;
+    padding-top: 20px;
+  }
+
+  .mp p {
+    height: auto;
+    margin-bottom: 50px;
+  }
+
+  .service p {
+    width: 300px;
+  }
+  .spin-image {
+    position: absolute;
+    right: 46px;
+    top: 250px;
+    /* bottom: 10px; */
+    align-items: end;
+    width: 230px;
+    height: 230px;
+  }
+  .spin-image img {
+    width: 225px;
+    height: 225px;
+    animation-name: rotation;
+    animation-duration: 20s;
+    animation-iteration-count: infinite;
+    animation-fill-mode: forwards;
+  }
+
+  @keyframes rotation {
+    0% {
+      transform: rotate(-360deg);
+    }
+  }
+
+}
+
+/* Desktop responsiveness (992px+) */
+@media only screen and (min-width: 992px) {
+  .back {
+    height: 600px;
+  }
+
+  .spin-image img {
+    width: 280px;
+    height: 280px;
+    animation-name: rotation;
+    animation-duration: 20s;
+    animation-iteration-count: infinite;
+    animation-fill-mode: forwards;
+  }
+
+  @keyframes rotation {
+    0% {
+      transform: rotate(-360deg);
+    }
+  }
+
+  .spin-image {
+    position: absolute;
+    right: 55px;
+    top: 350px;
+    /* bottom: 10px; */
+    align-items: end;
+    width: 280px;
+    height: 280px;
+  }
+
+  .sip {
+    width: 40%;
+    height: 600px;
+  }
+
+  .img-thumbnail {
+    width: 660px;
+    height: 600px;
+    margin: 0px;
+  }
+
+  .sip p {
+    font-size: 20px;
+  }
+
+  .mobi img {
+    width: 200px;
+    height: 150px;
+    margin-left: 0px;
+  }
+
+  .cent {
+    font-size: 12px;
+    padding-left: 50px;
+    padding-top: 50px;
+  }
+
+  .fam img {
+    width: 350px;
+    height: 450px;
+  }
+
+  .service p {
+    width: 350px;
+  }
+
+  .pot h2 {
+    text-align: start;
+    margin-bottom: 50px;
+  }
+
+  .mp {
+    width: 180px;
+  }
+
+  .mp h3 {
+    margin-top: 50px;
+    padding-top: 35px;
+  }
+
+  .mp p {
+    height: 50px;
+    margin-bottom: 90px;
+  }
+
+  .taba {
+    width: 100%;
+  }
+}
